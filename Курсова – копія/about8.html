@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Про нас | ROYALE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box;}
+    body {font-family: 'Playfair Display', serif; background-color: #1a1a1a; color: #fff;}
+    header {background-color: #111; padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #d4af37; position: sticky; top: 0; z-index: 999;}
+    .nav-icons {display: flex; gap: 20px; align-items: center;}
+    .nav-icons a {color: #ffffff; font-size: 18px; text-decoration: none; transition: color 0.3s;}
+    .nav-icons a:hover {color: #d4af37;}
+    .logo {font-size: 30px; font-weight: bold; color: #d4af37; text-transform: uppercase; text-align: center; flex: 1; text-align: center;}
+    .main-container {max-width: 1000px; margin: 50px auto; padding: 0 20px;}
+    .section {margin-bottom: 60px;}
+    .section h2 {font-size: 28px; color: #d4af37; margin-bottom: 15px;}
+    .section p {font-size: 18px; line-height: 1.6; color: #ccc;}
+    .about-image {width: 100%; max-width: 600px; border-radius: 12px; margin: 30px auto; display: block;}
+    footer {background: #111; padding: 40px 80px; border-top: 1px solid #d4af37; color: #aaa; display: flex; flex-wrap: wrap; justify-content: space-between;}
+    .footer-column {flex: 1 1 200px; margin-bottom: 30px;}
+    .footer-column h3 {color: #d4af37; font-size: 18px; margin-bottom: 15px; text-transform: uppercase;}
+    .footer-column a {display: block; color: #ccc; text-decoration: none; margin-bottom: 8px; transition: color 0.3s;}
+    .footer-column a:hover {color: #d4af37;}
+    .footer-bottom {width: 100%; text-align: center; margin-top: 30px; font-size: 14px; color: #888;}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-icons">
+      <a href="Royale2.html" title="Асортимент"><i class="fas fa-store"></i></a>
+      <a href="about8.html" title="Про нас"><i class="fas fa-users"></i></a>
+      <a href="cart8.html" title="Кошик"><i class="fas fa-shopping-cart"></i></a>
+      <a href="contacts8.html" title="Контакти"><i class="fas fa-envelope"></i></a>
+    </div>
+    <div class="logo">ROYALE</div>
+    <div style="width: 120px;"></div>
+  </header>
+
+  <div class="main-container">
+    <div class="section">
+      <h2>Про ROYALE</h2>
+      <p>Ми — команда, яка перетворює моду на мистецтво. ROYALE створена для тих, хто цінує індивідуальність, стиль і якість. Ми віримо, що кожна річ повинна передавати настрій, харизму та впевненість.</p>
+    </div>
+
+    <div class="section">
+      <h2>Наші цінності</h2>
+      <p>ROYALE — це не просто одяг. Це філософія витонченості, етичності й відповідального ставлення до природи. Ми підтримуємо локальне виробництво та використовуємо екологічні матеріали.</p>
+    </div>
+
+    <div class="section">
+      <h2>Відгуки наших клієнтів</h2>
+      <p>Ми цінуємо кожного клієнта та пишаємося їхніми відгуками:</p>
+      <ul id="reviews-list" style="list-style: none; padding: 0;">
+        <li style="margin: 20px 0;">
+          <i class="fas fa-quote-left" style="color: #d4af37;"></i>
+          <span style="color: #eee; font-style: italic;">ROYALE — це вишуканість і комфорт. Завжди з нетерпінням чекаю нових колекцій!</span>
+          <br><strong style="color: #d4af37;">— Марина, Київ</strong>
+        </li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>Наша команда</h2>
+      <p>ROYALE — це талановиті дизайнери, швачки, маркетологи та менеджери, які разом створюють диво щодня.</p>
+      <img class="about-image" src="team.jpg" alt="Наша команда">
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-column">
+      <h3>Ексклюзивні послуги</h3>
+      <a href="#">Послуги ROYALE</a>
+      <a href="#">Відстежити замовлення</a>
+      <a href="#">Повернення</a>
+    </div>
+    <div class="footer-column">
+      <h3>Компанія</h3>
+      <a href="#">Про ROYALE</a>
+      <a href="#">Стійкий розвиток</a>
+      <a href="#">Приєднатися до команди</a>
+    </div>
+    <div class="footer-column">
+      <h3>Допомога</h3>
+      <a href="#">Чат підтримки</a>
+      <a href="contacts8.html">Контакти</a>
+    </div>
+    <div class="footer-bottom">
+      <p>© ROYALE 2025</p>
+    </div>
+  </footer>
+
+  <script>
+    // Анімація секцій при скролі
+    const sections = document.querySelectorAll('.section');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.2 });
+
+    sections.forEach(section => {
+      section.style.opacity = '0';
+      section.style.transform = 'translateY(30px)';
+      section.style.transition = 'all 0.8s ease-out';
+      observer.observe(section);
+    });
+
+    // Автоматична ротація відгуків
+    const reviews = [
+      {
+        text: "ROYALE — це вишуканість і комфорт. Завжди з нетерпінням чекаю нових колекцій!",
+        author: "— Марина, Київ"
+      },
+      {
+        text: "Якість і стиль — бездоганні. Це любов з першої покупки!",
+        author: "— Олена, Львів"
+      },
+      {
+        text: "Мій улюблений бренд — завжди актуальні тренди і неперевершена якість!",
+        author: "— Андрій, Харків"
+      }
+    ];
+
+    let currentReview = 0;
+    const reviewContainer = document.getElementById('reviews-list');
+
+    setInterval(() => {
+      currentReview = (currentReview + 1) % reviews.length;
+      reviewContainer.innerHTML = `
+        <li style="margin: 20px 0;">
+          <i class="fas fa-quote-left" style="color: #d4af37;"></i>
+          <span style="color: #eee; font-style: italic;">${reviews[currentReview].text}</span>
+          <br><strong style="color: #d4af37;">${reviews[currentReview].author}</strong>
+        </li>
+      `;
+    }, 5000);
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

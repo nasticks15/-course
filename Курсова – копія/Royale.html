@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROYALE</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <div class="header">
+        <div class="menu">
+            <a href="#">☰ Меню</a>
+            <a href="#"> Пошук</a>
+        </div>
+        <h1><span class="star">★</span> ROYALE</h1>
+        <div class="cart">
+            <a href="#"> Покупки</a>
+            <span class="cart-counter">0</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="main-container">
+            <!-- Left Section with Model and Caption -->
+            <div class="left-section">
+                <img src="model.png" alt="Модель у чорній сукні">
+                <!-- Золотий надпис цитати -->
+                <p class="quote">«Стиль — це спосіб розповісти про себе не сказавши ні слова»</p>
+            </div>
+
+            <!-- Right Section with Products -->
+            <div class="right-section">
+                <div class="assortment">
+                    <h2>Асортимент</h2>
+                </div>
+                <div class="products">
+                    <div class="product">
+                        <img src="dress.png" alt="Сукні" onclick="openGallery('dress.png')">
+                        <p>Сукні</p>
+                        
+                    </div>
+                    <div class="product">
+                        <img src="jacket.png" alt="Жакети" onclick="openGallery('jacket.png')">
+                        <p>Жакети</p>
+                        
+                    </div>
+                    <div class="product">
+                        <img src="corset.png" alt="Корсети" onclick="openGallery('corset.png')">
+                        <p>Корсети</p>
+                        
+                    </div>
+                    <div class="product">
+                        <img src="skirt.png" alt="Спідниці" onclick="openGallery('skirt.png')">
+                        <p>Спідниці</p>
+                        
+                    </div>
+                    <div class="product">
+                        <img src="shoes.png" alt="Взуття" onclick="openGallery('shoes.png')">
+                        <p>Взуття</p>
+                        
+                    </div>
+                    <div class="product">
+                        <img src="bag.png" alt="Сумки" onclick="openGallery('bag.png')">
+                        <p>Сумки</p>
+                        
+                    </div>
+                    <div class="product">
+                        <img src="pants.png" alt="Штани" onclick="openGallery('pants.png')">
+                        <p>Штани</p>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="gallery-overlay" onclick="closeGallery()"></div>
+
+    <footer class="footer">
+        <div class="footer-column">
+            <h3>Ексклюзивні послуги</h3>
+            <a href="#">Послуги ROYALE</a>
+            <a href="#">Відстежити замовлення</a>
+            <a href="#">Повернення</a>
+        </div>
+    
+        <div class="footer-column">
+            <h3>Компанія</h3>
+            <a href="#">Про ROYALE</a>
+            <a href="#">Стійкий розвиток</a>
+            <a href="#">Приєднуйтесь до команди</a>
+        </div>
+        <div class="footer-column">
+            <h3>Вам потрібна допомога?</h3>
+            <p>Телефонуйте нам: +380977777777</p>
+            <a href="#">Чат із нашим сервісом підтримки</a>
+            <a href="#">Контакти</a>
+        </div>
+        <div class="footer-bottom">
+            <p>© ROYALE 2025</p>
+        </div>
+    </div>
+</body>
+  
+</html>
+

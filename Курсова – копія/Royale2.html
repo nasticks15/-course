@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROYALE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Playfair Display', serif;
+      background-color: #1a1a1a;
+      color: #fff;
+    }
+    .header {
+      background-color: #111;
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #d4af37;
+      position: relative;
+    }
+    .logo {
+      font-size: 30px;
+      font-weight: bold;
+      color: #d4af37;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .menu, .cart {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .menu-icon i, .search-icon i, .cart i {
+      font-size: 22px;
+      color: white;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+    .menu-icon i:hover, .search-icon i:hover, .cart i:hover {
+      color: #d4af37;
+    }
+    .cart-counter {
+      background: #d4af37;
+      color: black;
+      font-size: 12px;
+      border-radius: 50%;
+      padding: 2px 6px;
+      margin-left: 5px;
+    }
+.cart-dropdown {
+  display: none;
+  position: absolute;
+  top: 70px;
+  right: 50px;
+  width: 300px;
+  background-color: #222;
+  color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+}
+
+.cart-dropdown.active {
+  display: block;
+}
+    /* Нові стилі меню та пошуку */
+    .nav-menu, .search-bar {
+      display: none;
+      position: absolute;
+      top: 70px;
+      left: 0;
+      width: 100%;
+      background-color: #222;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .nav-menu ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .nav-menu ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 18px;
+      transition: color 0.3s;
+    }
+
+    .nav-menu ul li a:hover {
+      color: #d4af37;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .nav-menu.active, .search-bar.active {
+      display: block;
+    }
+
+    .main-container {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: flex-start;
+    }
+    .left-section {
+      flex: 1 1 40%;
+      text-align: center;
+    }
+    .left-section img {
+      width: 100%;
+      max-width: 450px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+    .quote {
+      font-size: 24px;
+      color: #d4af37;
+      margin-top: 20px;
+      font-style: italic;
+    }
+    .right-section {
+      flex: 1 1 55%;
+    }
+    .assortment {
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 30px;
+      text-transform: uppercase;
+      color: #fff;
+      font-weight: bold;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 30px;
+    }
+    .product {
+      background: linear-gradient(135deg, #3c3a38, #2a2725);
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .product:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+    .product img {
+      width: 100%;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+    .product:hover img {
+      transform: scale(1.05);
+    }
+    .product p {
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #fff;
+    }
+    footer {
+      background: #111;
+      padding: 40px 80px;
+      border-top: 1px solid #d4af37;
+      color: #aaa;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .footer-column {
+      flex: 1 1 200px;
+      margin-bottom: 30px;
+    }
+    .footer-column h3 {
+      color: #d4af37;
+      font-size: 18px;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+    .footer-column a {
+      display: block;
+      color: #ccc;
+      text-decoration: none;
+      margin-bottom: 8px;
+      transition: color 0.3s;
+    }
+    .footer-column a:hover {
+      color: #d4af37;
+    }
+    .footer-bottom {
+      width: 100%;
+      text-align: center;
+      margin-top: 30px;
+      font-size: 14px;
+      color: #888;
+    }
+    .subscribe-box {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background-color: #111;
+  color: #fff;
+  padding: 15px 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  max-width: 280px;
+  z-index: 1000;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideIn 0.7s forwards;
+  transition: all 0.4s ease;
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.subscribe-box a {
+  color: #d4af37;
+  text-decoration: none;
+}
+
+.subscribe-box a:hover {
+  text-decoration: underline;
+}
+
+.subscribe-box .socials {
+  margin-top: 8px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.subscribe-box.minimized {
+  height: 25px;
+  overflow: hidden;
+  padding: 5px 20px;
+  font-size: 12px;
+}
+
+
+
+  </style>
+</head>
+<div class="subscribe-box" id="subscribeBox">
+  <button class="close-btn" onclick="toggleSubscribe()">−</button>
+  <p><strong>ПІДПИШІТЬСЯ НА НАШУ РОЗСИЛКУ</strong></p>
+  <p>Адреса електронної пошти → <a href="mailto:info@royale.com">info@royale.com</a></p>
+  <p class="socials">
+    <a href="#">Facebook</a> | 
+    <a href="#">Instagram</a> | 
+    <a href="#">YouTube</a> | 
+    <a href="#">TikTok</a> | 
+    <a href="#">Spotify</a> | 
+    <a href="#">Discord</a>
+  </p>
+</div>
+
+<body>
+  <div class="header">
+    <div class="menu">
+      <div class="menu-icon"><i class="fas fa-bars"></i></div>
+      <div class="search-icon"><i class="fas fa-search"></i></div>
+    </div>
+    <div class="logo">ROYALE</div>
+    <div class="cart">
+      <i class="fas fa-shopping-bag"></i>
+      <span class="cart-counter">0</span>
+    </div>
+    <div class="cart-dropdown">
+      <p>Ваш кошик порожній</p>
+    </div>
+    <!-- Випадаюче меню -->
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="product8.html">Асортимент</a></li>
+        <li><a href="about8.html">Про нас</a></li>
+        <li><a href="contacts8.html">Контакти</a></li>
+        <li><a href="cart8.html">Кошик</a></li>
+      </ul>
+    </nav>
+
+    <!-- Пошук -->
+    <div class="search-bar">
+      <input type="text" placeholder="Шукати...">
+    </div>
+  </div>
+
+  <div class="main-container">
+    <div class="left-section">
+      <img src="model.png" alt="Модель у чорній сукні">
+      <p class="quote">«Стиль — це спосіб розповісти про себе не сказавши ні слова»</p>
+    </div>
+    <div class="right-section">
+      <div class="assortment">Асортимент</div>
+      <div class="products">
+        <a href="product.html?id=1" class="product"><img src="dress.png" alt="Сукні"><p>Сукні</p></a>
+        <a href="product.html?id=2" class="product"><img src="jacket.png" alt="Жакети"><p>Жакети</p></a>
+        <a href="product.html?id=3" class="product"><img src="corset.png" alt="Корсети"><p>Корсети</p></a>
+        <a href="product.html?id=4" class="product"><img src="skirt.png" alt="Спідниці"><p>Спідниці</p></a>
+        <a href="product.html?id=5" class="product"><img src="shoes.png" alt="Взуття"><p>Взуття</p></a>
+        <a href="product.html?id=6" class="product"><img src="bag.png" alt="Сумки"><p>Сумки</p></a>
+        <a href="product.html?id=7" class="product"><img src="pants.png" alt="Штани"><p>Штани</p></a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-column">
+      <h3>Ексклюзивні послуги</h3>
+      <a href="#">Послуги ROYALE</a>
+      <a href="#">Відстежити замовлення</a>
+      <a href="#">Повернення</a>
+    </div>
+    <div class="footer-column">
+      <h3>Компанія</h3>
+      <a href="about8.html">Про ROYALE</a>
+      <a href="#">Стійкий розвиток</a>
+      <a href="#">Приєднатися до команди</a>
+    </div>
+    <div class="footer-column">
+      <h3>Допомога</h3>
+      <a href="#">Чат підтримки</a>
+      <a href="contacts8.html">Контакти</a>
+    </div>
+    <div class="footer-bottom">
+      <p>© ROYALE 2025</p>
+    </div>
+  </footer>
+
+  <script>
+  function toggleSubscribe() {
+    const box = document.getElementById("subscribeBox");
+    const btn = box.querySelector(".close-btn");
+    box.classList.toggle("minimized");
+    btn.textContent = box.classList.contains("minimized") ? "+" : "−";
+  }
+  
+   const menuIcon = document.querySelector('.menu-icon');
+    const navMenu = document.querySelector('.nav-menu');
+    const searchIcon = document.querySelector('.search-icon');
+    const searchBar = document.querySelector('.search-bar');
+    const cartIcon = document.querySelector('.cart');
+    const cartDropdown = document.querySelector('.cart-dropdown');
+    const products = document.querySelectorAll('.product');
+  
+    // Перемикач меню
+    menuIcon.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      searchBar.classList.remove('active');
+      cartDropdown.classList.remove('active');
+    });
+  
+    // Перемикач пошуку
+    searchIcon.addEventListener('click', () => {
+      searchBar.classList.toggle('active');
+      navMenu.classList.remove('active');
+      cartDropdown.classList.remove('active');
+    });
+  
+    // Перемикач кошика
+    cartIcon.addEventListener('click', () => {
+      cartDropdown.classList.toggle('active');
+      navMenu.classList.remove('active');
+      searchBar.classList.remove('active');
+    });
+  
+    // Закриття меню при кліку поза ним
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.header')) {
+        navMenu.classList.remove('active');
+        searchBar.classList.remove('active');
+        cartDropdown.classList.remove('active');
+      }
+    });
+  
+    // Перехід до сторінки асортименту при кліку на будь-який товар
+    products.forEach(product => {
+      product.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.location.href = 'product8.html';
+      });
+    });
+  
+    // Анімація появи товарів при прокрутці
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    products.forEach(product => {
+      product.style.opacity = '0';
+      product.style.transform = 'translateY(30px)';
+      product.style.transition = 'all 0.6s ease-out';
+      observer.observe(product);
+    });
+  </script>
+
+

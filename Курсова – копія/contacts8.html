@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Контакти | ROYALE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box;}
+    body {font-family: 'Playfair Display', serif; background-color: #1a1a1a; color: #fff;}
+    header {background-color: #111; padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #d4af37; position: sticky; top: 0; z-index: 999;}
+    .nav-icons {display: flex; gap: 20px; align-items: center;}
+    .nav-icons a {color: #ffffff; font-size: 18px; text-decoration: none; transition: color 0.3s;}
+    .nav-icons a:hover {color: #d4af37;}
+    .logo {font-size: 30px; font-weight: bold; color: #d4af37; text-transform: uppercase; text-align: center; flex: 1; text-align: center;}
+    .main-container {max-width: 1000px; margin: 50px auto; padding: 0 20px;}
+    h2 {font-size: 28px; color: #d4af37; margin-bottom: 20px; text-align: center;}
+    p, label, input, textarea {color: #ccc; font-size: 16px; line-height: 1.6;}
+    .contact-info, .contact-form {margin-bottom: 40px;}
+    .contact-form form {display: flex; flex-direction: column; gap: 15px; max-width: 600px; margin: 0 auto;}
+    .contact-form input, .contact-form textarea {padding: 10px; background: #2a2a2a; border: 1px solid #444; border-radius: 8px; color: #fff;}
+    .contact-form button {padding: 12px; background-color: #d4af37; border: none; border-radius: 8px; color: #000; font-weight: bold; cursor: pointer; transition: background 0.3s;}
+    .contact-form button:hover {background-color: #b8902b;}
+    iframe {width: 100%; border: none; border-radius: 12px; height: 400px; margin-top: 20px;}
+    footer {background: #111; padding: 40px 80px; border-top: 1px solid #d4af37; color: #aaa; display: flex; flex-wrap: wrap; justify-content: space-between;}
+    .footer-column {flex: 1 1 200px; margin-bottom: 30px;}
+    .footer-column h3 {color: #d4af37; font-size: 18px; margin-bottom: 15px; text-transform: uppercase;}
+    .footer-column a {display: block; color: #ccc; text-decoration: none; margin-bottom: 8px; transition: color 0.3s;}
+    .footer-column a:hover {color: #d4af37;}
+    .footer-bottom {width: 100%; text-align: center; margin-top: 30px; font-size: 14px; color: #888;}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-icons">
+      <a href="Royale2.html" title="Асортимент"><i class="fas fa-store"></i></a>
+      <a href="about8.html" title="Про нас"><i class="fas fa-users"></i></a>
+      <a href="cart8.html" title="Кошик"><i class="fas fa-shopping-cart"></i></a>
+      <a href="contacts8.html" title="Контакти"><i class="fas fa-envelope"></i></a>
+    </div>
+    <div class="logo">ROYALE</div>
+    <div style="width: 120px;"></div>
+  </header>
+
+  <div class="main-container">
+    <h2>Контактна інформація</h2>
+    <div class="contact-info">
+      <p><strong>Адреса:</strong> вул. Модна 1, Київ, Україна</p>
+      <p><strong>Телефон:</strong> +380 (67) 123-45-67</p>
+      <p><strong>Email:</strong> info@royale.com</p>
+      <p><strong>Години роботи:</strong> Пн-Пт з 10:00 до 18:00</p>
+    </div>
+
+    <div class="contact-form">
+      <h2>Форма зворотного зв'язку</h2>
+      <form id="contact-form">
+        <label for="name">Ім’я</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required />
+
+        <label for="message">Повідомлення</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+
+        <button type="submit">Надіслати</button>
+      </form>
+      <p id="form-message"></p>
+    </div>
+
+    <h2>Ми на карті</h2>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2539.9817868815827!2d30.523400315598997!3d50.450441979473106!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d4ce575efafcf1%3A0xa9f3b28ec221c3f!2z0JrQuNGX0LLRgdGM0LrQsCDQmNC40LvQsCDQnNCw0L3QtdCz0LXQstGB0LosIDE!5e0!3m2!1suk!2sua!4v1681995211320!5m2!1suk!2sua" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+
+  <footer>
+    <div class="footer-column">
+      <h3>Ексклюзивні послуги</h3>
+      <a href="#">Послуги ROYALE</a>
+      <a href="#">Відстежити замовлення</a>
+      <a href="#">Повернення</a>
+    </div>
+    <div class="footer-column">
+      <h3>Компанія</h3>
+      <a href="about8.html">Про ROYALE</a>
+      <a href="#">Стійкий розвиток</a>
+      <a href="#">Приєднатися до команди</a>
+    </div>
+    <div class="footer-column">
+      <h3>Допомога</h3>
+      <a href="#">Чат підтримки</a>
+      <a href="contacts8.html">Контакти</a>
+    </div>
+    <div class="footer-bottom">
+      <p>© ROYALE 2025</p>
+    </div>
+  </footer>
+
+  <script>
+     // Анімація при скролі
+     const scrollElements = document.querySelectorAll('.scroll-animate');
+    const scrollObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    
+    scrollElements.forEach(el => scrollObserver.observe(el));
+    // Обробка форми
+    document.getElementById('contact-form').addEventListener('submit', function(event) {
+      event.preventDefault(); // Запобігає перезавантаженню сторінки
+
+      // Отримання значень з форми
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+
+      // Перевірка на наявність порожніх полів
+      if (name === '' || email === '' || message === '') {
+        document.getElementById('form-message').textContent = 'Будь ласка, заповніть усі поля!';
+        document.getElementById('form-message').style.color = 'red';
+        return;
+      }
+
+      // Виведення повідомлення про успішне відправлення
+      document.getElementById('form-message').textContent = 'Ваше повідомлення надіслано! Ми з вами зв’яжемося найближчим часом.';
+      document.getElementById('form-message').style.color = 'gold';
+
+      // Очищення форми
+      document.getElementById('contact-form').reset();
+    });
+  </script>
+</body>
+</html>
+
